@@ -532,12 +532,12 @@ namespace Flow {
                     Notify("The enchantment is unwoven. The item is destroyed.");
                     break;
                 case Logic::DisenchantTier::Clean:
-                    if (player && cfg.cleanXP > 0) player->AddSkillExperience(RE::ActorValue::kEnchanting, static_cast<float>(cfg.cleanXP));
+                    if (player && cfg.cleanXP > 0.0f) player->AddSkillExperience(RE::ActorValue::kEnchanting, cfg.cleanXP);
                     Notify("Clean unweave! You gain extra Enchanting experience.");
                     break;
                 case Logic::DisenchantTier::Perfect: {
-                    if (player && cfg.perfectXP > 0) {
-                        player->AddSkillExperience(RE::ActorValue::kEnchanting, static_cast<float>(cfg.perfectXP));
+                    if (player && cfg.perfectXP > 0.0f) {
+                        player->AddSkillExperience(RE::ActorValue::kEnchanting, cfg.perfectXP);
                     }
                     std::string message = "Perfect unweave!";
                     if (cfg.perfectReturnsGem && player) {

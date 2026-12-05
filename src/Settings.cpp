@@ -40,8 +40,8 @@ namespace Settings {
         c.perfectMin = dmins[2];
 
         c.backlashDamagePct = std::clamp(c.backlashDamagePct, 0.0f, 50.0f);
-        c.cleanXP = std::clamp(c.cleanXP, 0, 500);
-        c.perfectXP = std::clamp(c.perfectXP, 0, 500);
+        c.cleanXP = std::clamp(c.cleanXP, 0.0f, 50.0f);
+        c.perfectXP = std::clamp(c.perfectXP, 0.0f, 50.0f);
         c.maxGemLevel = std::clamp(c.maxGemLevel, 1, 5);
         c.keepChance = std::clamp(c.keepChance, 0.0f, 1.0f);
         c.keepMode = std::clamp(c.keepMode, 0, 1);
@@ -97,8 +97,9 @@ namespace Settings {
         F("Disenchanting", "fPerfectMin", c.perfectMin);
         B("Disenchanting", "bBacklashLearns", c.backlashLearns);
         F("Disenchanting", "fBacklashDamagePercent", c.backlashDamagePct);
-        I("Disenchanting", "iCleanXP", c.cleanXP);
-        I("Disenchanting", "iPerfectXP", c.perfectXP);
+        // the 1.1.0 keys (iCleanXP / iPerfectXP, whole numbers) are ignored so the new 1/100 defaults apply
+        F("Disenchanting", "fCleanXP", c.cleanXP);
+        F("Disenchanting", "fPerfectXP", c.perfectXP);
         B("Disenchanting", "bPerfectReturnsGem", c.perfectReturnsGem);
         I("Disenchanting", "iMaxGemLevel", c.maxGemLevel);
         F("Disenchanting", "fKeepChance", c.keepChance);
@@ -149,8 +150,8 @@ namespace Settings {
         F("Disenchanting", "fPerfectMin", c.perfectMin);
         B("Disenchanting", "bBacklashLearns", c.backlashLearns, "; true = backlash still teaches the enchantment (forgiving).");
         F("Disenchanting", "fBacklashDamagePercent", c.backlashDamagePct, "; Percent of max health lost on backlash. Never lethal.");
-        I("Disenchanting", "iCleanXP", c.cleanXP, "; Bonus Enchanting XP.");
-        I("Disenchanting", "iPerfectXP", c.perfectXP);
+        F("Disenchanting", "fCleanXP", c.cleanXP, "; Bonus Enchanting XP on a Clean / Perfect unweave (decimals allowed).");
+        F("Disenchanting", "fPerfectXP", c.perfectXP);
         B("Disenchanting", "bPerfectReturnsGem", c.perfectReturnsGem, "; Perfect returns an empty soul gem.");
         I("Disenchanting", "iMaxGemLevel", c.maxGemLevel, "; Largest gem returned: 1 petty .. 5 grand.");
         F("Disenchanting", "fKeepChance", c.keepChance, "; Chance (0-1) to keep the item on a Perfect unweave.");

@@ -125,8 +125,8 @@ namespace UI {
             SliderF("Health lost", &c.backlashDamagePct, 0.0f, 50.0f, "%.0f%% of max health", "Never lethal. 0 disables the damage.");
 
             ImGuiMCP::SeparatorText("Rewards");
-            SliderI("Clean bonus XP", &c.cleanXP, 0, 200, "%d", "Extra Enchanting experience on a Clean unweave.");
-            SliderI("Perfect bonus XP", &c.perfectXP, 0, 200, "%d", "Extra Enchanting experience on a Perfect unweave.");
+            SliderF("Clean bonus XP", &c.cleanXP, 0.0f, 2.0f, "%.2f", "Extra Enchanting experience on a Clean unweave.");
+            SliderF("Perfect bonus XP", &c.perfectXP, 0.0f, 2.0f, "%.2f", "Extra Enchanting experience on a Perfect unweave.");
             Check("Perfect returns an empty soul gem", &c.perfectReturnsGem, "The gem size depends on how strong the enchantment was.");
             SliderI("Largest gem returned", &c.maxGemLevel, 1, 5, "size %d (1 petty, 5 grand)", "Caps the size of the returned soul gem.");
 

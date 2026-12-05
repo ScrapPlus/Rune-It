@@ -36,8 +36,8 @@ namespace Settings {
 
         bool  backlashLearns{false};        // forgiving mode: still learn the enchantment on backlash
         float backlashDamagePct{10.0f};     // % of max health lost on backlash (never lethal)
-        int   cleanXP{15};                  // Enchanting XP on Clean
-        int   perfectXP{30};                // Enchanting XP on Perfect
+        float cleanXP{0.15f};               // bonus Enchanting XP on Clean
+        float perfectXP{0.30f};             // bonus Enchanting XP on Perfect
         bool  perfectReturnsGem{true};      // Perfect returns an empty soul gem
         int   maxGemLevel{3};               // 1 petty .. 5 grand
         float keepChance{0.25f};            // chance to keep the item on a Perfect unweave

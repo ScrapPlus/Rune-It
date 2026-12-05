@@ -18,6 +18,7 @@ The original author released this mod under the **GNU General Public License v3.
 Changes from the original release (GPL-3.0 section 5a):
 
 - 2026-12: 1.1.0, in-game Magelight settings page opened from Risa's All In One Menu.
+- 2026-12: 1.1.1, disenchanting bonus XP takes decimals (`fCleanXP` / `fPerfectXP`); defaults cut to 1/100 (0.15 / 0.30).
 
 Bundled third-party files keep their own licences (for example `MagelightUI_API.h`, MIT, (c) 2026 Severause).
 
