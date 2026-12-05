@@ -1,0 +1,168 @@
+<title>Rune It Minigames</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: game stage on the left, controls and last result on the right; stacks to one column on phones. */
+:root {
+  --bg: #e6e9ec; --surface: #f4f6f7; --fg: #12181d; --muted: #55616b; --line: #c5ccd2;
+  --accent: #2c5a74; --accent-fg: #ffffff; --accent-soft: #dbe7ee; --gold: #6b6350;
+  --ok: #2f7a55; --bad: #a8372a; --stage: #05070a;
+  --display: "Futura Condensed", "Futura Std Condensed", "Bahnschrift Condensed", "Arial Narrow", "Roboto Condensed", "Oswald", "Trebuchet MS", system-ui, sans-serif;
+  --body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #07090c; --surface: #0e1216; --fg: #e6eaed; --muted: #8d99a4; --line: #232b33;
+    --accent: #9fd6f2; --accent-fg: #06121a; --accent-soft: #14202a; --gold: #efdca0;
+    --ok: #9cc9ae; --bad: #d9694c; --stage: #05070a; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #07090c; --surface: #0e1216; --fg: #e6eaed; --muted: #8d99a4; --line: #232b33;
+  --accent: #9fd6f2; --accent-fg: #06121a; --accent-soft: #14202a; --gold: #efdca0;
+  --ok: #9cc9ae; --bad: #d9694c; --stage: #05070a; color-scheme: dark;
+}
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 15px; line-height: 1.45; }
+.pv {
+  max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px;
+  padding-block: 22px 32px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.pv-head { display: flex; flex-direction: column; gap: 4px; }
+.pv-head h1 { margin: 0; font-family: var(--display); font-size: 34px; font-weight: 400; text-transform: uppercase; line-height: 1.1; letter-spacing: 0.16em; text-wrap: balance; }
+.pv-head p { margin: 0; max-width: 62ch; color: var(--muted); }
+.pv-grid { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(280px, 1fr); gap: 18px; align-items: start; }
+.pv.pv-wide .pv-grid { grid-template-columns: minmax(0, 1fr); }
+.pv-stage {
+  position: relative; width: 100%; aspect-ratio: 1.5 / 1; overflow: hidden; border-radius: 10px;
+  background: var(--stage); border: 1px solid var(--line);
+}
+.pv.pv-wide .pv-stage { aspect-ratio: 1.75 / 1; }
+.pv-col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.pv-card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.pv-card h2 { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.pv-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.pv-seg input { position: absolute; opacity: 0; pointer-events: none; }
+.pv-seg label {
+  display: flex; flex-direction: column; gap: 2px; padding: 9px 11px; border: 1px solid var(--line); border-radius: 8px;
+  cursor: pointer; background: transparent; min-width: 0;
+}
+.pv-seg label b { font-size: 14px; }
+.pv-seg label span { font-size: 12px; color: var(--muted); }
+.pv-seg input:checked + label { border-color: var(--accent); background: var(--accent-soft); }
+.pv-seg input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pv-row { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: center; }
+.pv-row label { font-size: 14px; font-weight: 600; }
+.pv-row output { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.pv-row input[type="range"] { grid-column: 1 / -1; width: 100%; accent-color: var(--accent); margin: 2px 0 0; }
+.pv-row .pv-note { grid-column: 1 / -1; font-size: 12px; color: var(--muted); }
+.pv-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pv-fields > div { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.pv-fields label { font-size: 13px; font-weight: 600; }
+.pv-fields input[type="text"] {
+  box-sizing: border-box; width: 100%; min-width: 0; padding: 7px 9px; border: 1px solid var(--line); border-radius: 7px;
+  background: var(--bg); color: var(--fg); font: inherit; font-size: 14px;
+}
+.pv-check { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.pv-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.pv-btn {
+  appearance: none; border: 1px solid var(--line); background: transparent; color: var(--fg);
+  font: inherit; font-size: 14px; font-weight: 600; padding: 9px 14px; border-radius: 8px; cursor: pointer;
+}
+.pv-btn:hover { border-color: var(--accent); }
+.pv-btn:focus-visible, .pv-fields input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pv-btn.pv-primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); flex: 1 1 120px; }
+.pv-tiers { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.pv-tiers li { font-size: 12px; padding: 3px 8px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.pv-result-top { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
+.pv-result-tier { font-family: var(--display); font-size: 28px; font-weight: 400; text-transform: uppercase; letter-spacing: 0.1em; line-height: 1.1; }
+.pv-result-meta { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.pv-flags { display: flex; flex-wrap: wrap; gap: 6px; }
+.pv-flag { font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); }
+.pv-flag.on { border-color: var(--ok); color: var(--ok); }
+.pv-flag.bad { border-color: var(--bad); color: var(--bad); }
+.pv-json { margin: 0; padding: 8px 10px; border-radius: 7px; background: var(--bg); border: 1px solid var(--line); font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-x: auto; white-space: pre; }
+.pv-keys { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: 14px; }
+.pv-keys li { display: grid; grid-template-columns: minmax(92px, auto) 1fr; gap: 10px; align-items: baseline; }
+.pv-keys kbd { font: 600 12px/1 ui-monospace, Menlo, Consolas, monospace; padding: 3px 6px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; background: var(--bg); white-space: nowrap; }
+.pv-keys .pv-k { display: flex; flex-wrap: wrap; gap: 4px; }
+.pv-sub { margin: 0; font-size: 13px; color: var(--muted); }
+@media (max-width: 880px) {
+  .pv-grid { grid-template-columns: minmax(0, 1fr); }
+  .pv-stage, .pv.pv-wide .pv-stage { aspect-ratio: 1.5 / 1; }
+}
+@media (max-width: 640px) {
+  .pv-stage, .pv.pv-wide .pv-stage { aspect-ratio: 37 / 50; }
+  .pv-head h1 { font-size: 26px; }
+  .pv-fields { grid-template-columns: 1fr; }
+}
+{{CORE_CSS}}
+{{PREVIEW_CSS}}
+</style>
+<main class="pv" id="pv">
+  <header class="pv-head">
+    <h1>Rune It</h1>
+    <p>Two minigames for the enchanting table. Rune Rings decides how well a new enchantment turns out. Unweave Threads decides what you get back when you disenchant. This page runs the same code as the in-game overlay.</p>
+  </header>
+  <div class="pv-grid">
+    <div class="pv-col">
+      <div class="pv-stage" id="pv-stage">
+{{STAGE}}
+      </div>
+      <div class="pv-card">
+        <h2>Last result</h2>
+        <div id="pv-result"><p class="pv-sub">No run yet. Pick a minigame and press Start.</p></div>
+      </div>
+    </div>
+    <div class="pv-col">
+      <form class="pv-card" id="pv-form" autocomplete="off">
+        <h2>Minigame</h2>
+        <div class="pv-seg" role="radiogroup" aria-label="Minigame">
+          <input type="radio" name="pv-mode" id="pv-mode-enchant" value="enchant" checked>
+          <label for="pv-mode-enchant"><b>Rune Rings</b><span>Enchanting</span></label>
+          <input type="radio" name="pv-mode" id="pv-mode-disenchant" value="disenchant">
+          <label for="pv-mode-disenchant"><b>Unweave Threads</b><span>Disenchanting</span></label>
+        </div>
+        <div class="pv-row">
+          <label for="pv-diff">Difficulty</label><output id="pv-diff-out" for="pv-diff"></output>
+          <input type="range" id="pv-diff" min="0" max="1" step="0.05" value="0.5">
+        </div>
+        <div class="pv-row">
+          <label for="pv-lucky">Keep-item chance</label><output id="pv-lucky-out" for="pv-lucky"></output>
+          <input type="range" id="pv-lucky" min="0" max="1" step="0.05" value="0.35">
+          <span class="pv-note" id="pv-lucky-note">Rolled after a Perfect unweave. Unweave Threads only.</span>
+        </div>
+        <div class="pv-row">
+          <label for="pv-speed">Speed</label><output id="pv-speed-out" for="pv-speed"></output>
+          <input type="range" id="pv-speed" min="0.5" max="2" step="0.05" value="1">
+        </div>
+        <div class="pv-fields">
+          <div><label for="pv-item">Item name</label><input type="text" id="pv-item" value="Steel Greatsword"></div>
+          <div><label for="pv-effect">Effect name</label><input type="text" id="pv-effect" value="Absorb Health"></div>
+        </div>
+        <label class="pv-check" for="pv-hints"><input type="checkbox" id="pv-hints" checked> Show hints and perfect-window guide</label>
+        <div class="pv-actions">
+          <button type="submit" class="pv-btn pv-primary" id="pv-start">Start</button>
+          <button type="button" class="pv-btn" id="pv-cancel">Abort</button>
+          <button type="button" class="pv-btn" id="pv-wide" aria-pressed="false">Wide view</button>
+        </div>
+      </form>
+      <div class="pv-card">
+        <h2>Result tiers</h2>
+        <ul class="pv-tiers" id="pv-tiers"></ul>
+        <p class="pv-sub">The plugin sends its own tier list. These are the defaults.</p>
+      </div>
+      <div class="pv-card">
+        <h2>Controls</h2>
+        <ul class="pv-keys" id="pv-keys"></ul>
+      </div>
+    </div>
+  </div>
+</main>
+<script>window.RF_PREVIEW = true;</script>
+<script>
+{{CORE_JS}}
+</script>
+<script>
+{{PREVIEW_JS}}
+</script>

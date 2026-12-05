@@ -1,0 +1,11 @@
+/* Preview page chrome only. The game itself is styled by core.css. */
+.rf-root.rf-preview { position: absolute; }
+.rf-root.rf-preview:not(.rf-on) { display: block; }
+
+.rf-preview:not(.rf-on) .rf-stage { visibility: hidden; }
+.rf-preview:not(.rf-on) .rf-idle {
+  position: absolute; left: 0; top: 0; right: 0; bottom: 0; padding: 0 24px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center;
+}
+.rf-idle-t { font-family: var(--display); font-size: 24px; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; color: #e9edf0; }
+.rf-idle-s { font-size: 14px; color: #8d98b0; }
