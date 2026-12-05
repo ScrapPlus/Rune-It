@@ -56,6 +56,7 @@ namespace SettingsPage {
         std::function<std::vector<Page>()> build;   // called whenever the page needs the schema or values
         std::function<void()>              commit;  // clamp + save; called after every change
         std::function<void()>              onClose; // optional
+        bool rebuildOnChange{false};  // resend the whole schema after a change (items that appear/disappear, summaries)
     };
 
     // kPostLoad: registers the menu with Risa's All In One Menu (if installed).

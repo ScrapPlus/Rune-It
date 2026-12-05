@@ -5,7 +5,7 @@ An SKSE plugin (Skyrim SE, AE and VR through the Address Library) that adds two 
 - **Rune Rings** when you craft an enchantment. The score sets the quality tier: Failed, Flawed, Standard, Fine, Superior or Masterwork. Each tier scales the effect magnitudes of the new enchantment.
 - **Unweave Threads** when you disenchant. The score sets the outcome: Backlash, Partial, Clean or Perfect. A Perfect result can also roll a chance to keep the item.
 
-Everything is configurable in game through **SKSE Menu Framework** (pages: General, Enchanting, Disenchanting, About) and in `Data/SKSE/Plugins/RuneIt.ini`.
+Everything is configurable in game on a **Magelight settings page** opened from **Risa's All In One Menu** ("Rune It Settings"), through **SKSE Menu Framework** (pages: General, Enchanting, Disenchanting, About), and in `Data/SKSE/Plugins/RuneIt.ini`. Changes made on the Magelight page are saved to the ini as you make them.
 
 ## Requirements (players)
 

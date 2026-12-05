@@ -2,9 +2,11 @@
 
 #include <algorithm>
 #include <atomic>
+#include <chrono>
 #include <cmath>
 #include <filesystem>
 #include <memory>
+#include <thread>
 
 #include "MagelightUI_API.h"
 #include "RisaMenuIntegrationAPI.h"
@@ -34,7 +36,7 @@ namespace SettingsPage {
         void Notify(const std::string& a_text) {
             const auto text = g_spec.title + ": " + a_text;
             logger::info("{}", text);
-            RE::DebugNotification(text.c_str());
+            RE::SendHUDMessage::ShowHUDMessage(text.c_str());
         }
 
         // ---- hop to the game thread from any thread (Magelight's render thread, Risa's UI thread)
@@ -174,6 +176,7 @@ namespace SettingsPage {
                     return;
             }
             Commit();
+            if (g_spec.rebuildOnChange) PushSchema();
             PushValues("saved");
         }
 
@@ -269,7 +272,12 @@ namespace SettingsPage {
         // ---- Risa's All In One Menu (its UI thread: post)
         bool RisaOpen(void*) {
             if (!g_api || !g_view || g_failed) return false;
-            return Post([] { Open(); });
+            // let Risa's own menu close and hand the screen back first
+            std::thread([] {
+                std::this_thread::sleep_for(std::chrono::milliseconds(150));
+                Post([] { Open(); });
+            }).detach();
+            return true;
         }
         void RisaClose(void*) {
             Post([] { Close(); });
