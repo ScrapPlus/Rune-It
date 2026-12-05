@@ -7,6 +7,10 @@ An SKSE plugin (Skyrim SE, AE and VR through the Address Library) that adds two 
 
 Everything is configurable in game on a **Magelight settings page** opened from **Risa's All In One Menu** ("Rune It Settings"), through **SKSE Menu Framework** (pages: General, Enchanting, Disenchanting, About), and in `Data/SKSE/Plugins/RuneIt.ini`. Changes made on the Magelight page are saved to the ini as you make them.
 
+## Credits
+
+Rune It - An Enchanting Minigame was created by **kuroishitam**, who published it on Nexus Mods: [Rune It - An Enchanting Minigame](https://www.nexusmods.com/skyrimspecialedition/mods/201196). All credit for the original mod and its design goes to them. This repository is a community-maintained source for it (Magelight UI port, in-game settings page, fixes and additions) and is not an official release by the original author. Please get the mod itself from the Nexus page and support the author there.
+
 ## Requirements (players)
 
 - SKSE64, Address Library for SKSE Plugins, Microsoft Visual C++ Redistributable 2015-2022 (x64)
